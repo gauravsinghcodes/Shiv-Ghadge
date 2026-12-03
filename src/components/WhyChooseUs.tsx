@@ -110,38 +110,40 @@ const REPORTING_CARDS = [
 export const WhyChooseUs: React.FC = () => {
   return (
     <div className="bg-white">
-      {/* 1. Why Choose Shiv (Ghadge) Diagnosis Lab */}
-      <section className="border-t border-[#E6EAF0] bg-[#F7F9FC] py-16 sm:py-20">
+      {/* 1. Why Choose Shiv (Ghadge) Diagnosis Lab (Compact horizontal cards on mobile, full grid on sm+) */}
+      <section className="border-t border-[#E6EAF0] bg-[#F7F9FC] py-10 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-xs font-bold tracking-wider text-[#F4512A] uppercase">
               Our Commitment
             </p>
-            <h2 className="mt-2 text-3xl font-extrabold text-[#172B3A] sm:text-4xl">
+            <h2 className="mt-1.5 text-2xl font-extrabold text-[#172B3A] sm:mt-2 sm:text-4xl">
               Why Choose Shiv (Ghadge) Diagnosis Lab?
             </h2>
-            <p className="mt-3 text-base text-[#526071]">
+            <p className="mt-2 text-sm text-[#526071] sm:mt-3 sm:text-base">
               Consistent pathology practices focused on patient comfort, careful sample protocols, and timely reporting.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-5 lg:grid-cols-5">
             {WHY_CHOOSE_FEATURES.map((feat) => {
               const Icon = feat.icon;
               return (
                 <div
                   key={feat.title}
-                  className="group rounded-2xl border border-[#E6EAF0] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4512A]/45 hover:shadow-xs"
+                  className="group flex items-start gap-3.5 rounded-2xl border border-[#E6EAF0] bg-white p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4512A]/45 hover:shadow-xs sm:block sm:p-6"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF4F8] text-[#172B3A] transition-colors group-hover:bg-[#FFF3EE] group-hover:text-[#F4512A]">
-                    <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#EFF4F8] text-[#172B3A] transition-colors group-hover:bg-[#FFF3EE] group-hover:text-[#F4512A] sm:h-12 sm:w-12">
+                    <Icon size={20} className="sm:h-[22px] sm:w-[22px]" strokeWidth={1.8} aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-[#172B3A]">
-                    {feat.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#526071]">
-                    {feat.description}
-                  </p>
+                  <div>
+                    <h3 className="text-sm font-bold text-[#172B3A] sm:mt-4 sm:text-base">
+                      {feat.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#526071] sm:mt-2 sm:text-sm">
+                      {feat.description}
+                    </p>
+                  </div>
                 </div>
               );
             })}
