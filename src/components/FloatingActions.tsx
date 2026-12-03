@@ -14,8 +14,8 @@ export const FloatingActions: React.FC = () => {
 
   return (
     <>
-      {/* Desktop & Tablet Floating Buttons (Navy/Orange brand palette) */}
-      <div className="fixed right-5 bottom-20 z-40 hidden flex-col items-end gap-3 sm:bottom-6 sm:flex">
+      {/* Desktop & Tablet Floating Buttons */}
+      <div className="fixed right-5 bottom-20 z-40 hidden flex-col items-center gap-3 sm:bottom-6 sm:flex">
         {showTop && (
           <button
             type="button"
@@ -28,10 +28,20 @@ export const FloatingActions: React.FC = () => {
         )}
 
         <a
+          href={LAB_INFO.phoneHref}
+          aria-label={`Call ${LAB_INFO.brandName} (${LAB_INFO.phoneDisplay})`}
+          title={`Call ${LAB_INFO.phoneDisplay}`}
+          className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#172B3A] text-white shadow-lg transition-all duration-200 hover:scale-105 hover:bg-[#F4512A]"
+        >
+          <Phone size={24} aria-hidden="true" />
+        </a>
+
+        <a
           href={buildWhatsAppEnquiryUrl()}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with Shiv (Ghadge) Diagnosis Lab on WhatsApp"
+          title="WhatsApp Enquiry"
           className="group flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform duration-200 hover:scale-105 hover:bg-[#1EBE5D]"
         >
           <WhatsAppIcon size={28} />

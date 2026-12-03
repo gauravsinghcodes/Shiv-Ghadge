@@ -52,18 +52,16 @@ export const TestCategoryGrid: React.FC<TestCategoryGridProps> = ({
                 type="button"
                 onClick={() => handlePick(tile.category)}
                 aria-pressed={isSelected}
-                className={`group flex flex-col items-center rounded-2xl border p-4 text-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4512A] ${
-                  isSelected
-                    ? 'border-[#F4512A] bg-[#FFF3EE] shadow-xs'
-                    : 'border-[#E6EAF0] bg-white hover:-translate-y-0.5 hover:border-[#F4512A]/50 hover:shadow-xs'
-                }`}
+                className={`group flex flex-col items-center rounded-2xl border p-4 text-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F4512A] ${isSelected
+                  ? 'border-[#F4512A] bg-[#FFF3EE] shadow-xs'
+                  : 'border-[#E6EAF0] bg-white hover:-translate-y-0.5 hover:border-[#F4512A]/50 hover:shadow-xs'
+                  }`}
               >
                 <div
-                  className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-colors duration-200 ${
-                    isSelected
-                      ? 'bg-[#F4512A] text-white'
-                      : 'bg-[#EFF4F8] text-[#172B3A] group-hover:bg-[#FFF3EE] group-hover:text-[#F4512A]'
-                  }`}
+                  className={`flex h-14 w-14 items-center justify-center rounded-2xl transition-colors duration-200 ${isSelected
+                    ? 'bg-[#F4512A] text-white'
+                    : 'bg-[#EFF4F8] text-[#172B3A] group-hover:bg-[#FFF3EE] group-hover:text-[#F4512A]'
+                    }`}
                 >
                   <MedicalIcon iconKey={tile.iconKey} size={26} />
                 </div>

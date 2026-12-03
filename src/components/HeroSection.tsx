@@ -73,14 +73,20 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="home"
-      className="group relative flex min-h-[560px] items-center overflow-hidden bg-white py-14 sm:min-h-[600px] sm:py-16 lg:min-h-[640px] lg:py-20"
+      className="group relative flex min-h-[560px] items-center overflow-hidden bg-[#EFF4F8] py-14 sm:min-h-[600px] sm:py-16 lg:min-h-[640px] lg:py-20"
     >
-      {/* Full-bleed Hero Background Image */}
-      <img
-        src="/images/hero%20background.png"
-        alt="Shiv (Ghadge) Diagnosis Lab clinical pathology laboratory and technicians"
-        className="absolute inset-0 h-full w-full object-cover object-[66%_center] transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:object-center"
-      />
+      {/* Full-bleed Optimized Hero Background Image (WebP + JPEG fallback, preloaded) */}
+      <picture className="pointer-events-none absolute inset-0 h-full w-full">
+        <source srcSet="/images/hero-background.webp" type="image/webp" />
+        <img
+          src="/images/hero-background.jpg"
+          alt="Shiv (Ghadge) Diagnosis Lab clinical pathology laboratory and technicians"
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
+          className="h-full w-full object-cover object-[66%_center] transition-transform duration-700 ease-out group-hover:scale-[1.06] sm:object-center"
+        />
+      </picture>
 
       {/* Readability Scrims: lighter on phones so lab background shows clearly, directional on desktop */}
       <div
