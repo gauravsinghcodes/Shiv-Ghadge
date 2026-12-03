@@ -1,0 +1,301 @@
+import React from 'react';
+import {
+  Barcode,
+  CheckCheck,
+  Clock,
+  HeartHandshake,
+  MessageSquareText,
+  Send,
+  ShieldCheck,
+  Sparkles,
+  ThermometerSnowflake,
+} from 'lucide-react';
+
+const WHY_CHOOSE_FEATURES = [
+  {
+    title: 'Patient-Focused Service',
+    description:
+      'Attentive, respectful care for every patient visiting our Rahuri Factory facility.',
+    icon: HeartHandshake,
+  },
+  {
+    title: 'Careful Sample Handling',
+    description:
+      'Barcoded vials and double-checked patient details at every step of collection.',
+    icon: ShieldCheck,
+  },
+  {
+    title: 'Hygiene and Safety',
+    description:
+      'Single-use vacuum-sealed consumables, sanitized surfaces, and compliant disposal.',
+    icon: Sparkles,
+  },
+  {
+    title: 'Convenient Report Delivery',
+    description:
+      'Prompt digital report delivery via WhatsApp or Email alongside printed copies.',
+    icon: Send,
+  },
+  {
+    title: 'Clear Communication',
+    description:
+      'Transparent guidance on preparation, turnaround times, and test enquiries.',
+    icon: MessageSquareText,
+  },
+] as const;
+
+const SAFETY_CARDS = [
+  {
+    title: 'Single-Use Consumables',
+    description:
+      'Every needle, syringe, and collection tube is single-use and vacuum-sealed.',
+    image: '/images/safety-consumables.jpg',
+    alt: 'Sterile single-use blood collection needles, syringes, and sealed tubes on a clinical tray',
+  },
+  {
+    title: 'Sterilized Environment',
+    description:
+      'Our collection area is sanitized regularly with UV sterilization used for equipment.',
+    image: '/images/safety-sterilized.jpg',
+    alt: 'Clean sterilized pathology sample collection station with sanitized countertops',
+  },
+  {
+    title: 'Bio-Medical Waste',
+    description:
+      'Compliant waste disposal systems to prevent environmental or biological hazards.',
+    image: '/images/safety-biowaste.jpg',
+    alt: 'Compliant medical bio-waste and sharps disposal containers in laboratory corner',
+  },
+] as const;
+
+const COLLECTION_STEPS = [
+  {
+    title: 'Correct Labeling',
+    description: 'Barcoded vials to prevent mixing of samples.',
+    icon: Barcode,
+  },
+  {
+    title: 'Double Verification',
+    description: 'Manual check of patient details before collection.',
+    icon: CheckCheck,
+  },
+  {
+    title: 'Safe Transport',
+    description: 'Samples stored and handled at optimal temperatures.',
+    icon: ThermometerSnowflake,
+  },
+] as const;
+
+const REPORTING_CARDS = [
+  {
+    badge: 'Routine Tests',
+    title: 'Same Day Delivery',
+    subtitle: 'For Routine Blood & Urine Tests',
+    description:
+      'Most routine hematology, biochemistry, diabetes, thyroid, and routine urine reports are completed within 24 hours.',
+    image: '/images/report-sameday.jpg',
+    alt: 'Automated clinical blood analyzer used for same-day routine test reporting',
+  },
+  {
+    badge: 'Microbiology',
+    title: 'Up to 72 Hours',
+    subtitle: 'For Culture & Sensitivity Tests',
+    description:
+      'Microbiological culture and antibiotic sensitivity panels require incubation time and are delivered within 72 hours.',
+    image: '/images/report-72hr.jpg',
+    alt: 'Microbiology culture plates and optical microscope for culture and sensitivity testing',
+  },
+] as const;
+
+export const WhyChooseUs: React.FC = () => {
+  return (
+    <div className="bg-white">
+      {/* 1. Why Choose Shiv (Ghadge) Diagnosis Lab */}
+      <section className="border-t border-[#E6EAF0] bg-[#F7F9FC] py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold tracking-wider text-[#F4512A] uppercase">
+              Our Commitment
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold text-[#172B3A] sm:text-4xl">
+              Why Choose Shiv (Ghadge) Diagnosis Lab?
+            </h2>
+            <p className="mt-3 text-base text-[#526071]">
+              Consistent pathology practices focused on patient comfort, careful sample protocols, and timely reporting.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
+            {WHY_CHOOSE_FEATURES.map((feat) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={feat.title}
+                  className="group rounded-2xl border border-[#E6EAF0] bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4512A]/45 hover:shadow-xs"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF4F8] text-[#172B3A] transition-colors group-hover:bg-[#FFF3EE] group-hover:text-[#F4512A]">
+                    <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-[#172B3A]">
+                    {feat.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526071]">
+                    {feat.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 2. Safety First (Using real clinical images instead of SVG icons per feedback doc) */}
+      <section id="safety" className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold tracking-wider text-[#F4512A] uppercase">
+              Clinical Hygiene Standards
+            </p>
+            <h2 className="mt-2 text-3xl font-extrabold text-[#172B3A] sm:text-4xl">
+              Safety First
+            </h2>
+            <p className="mt-3 text-base text-[#526071]">
+              We follow strict bio-safety and sterilization protocols at every collection station.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {SAFETY_CARDS.map((card) => (
+              <article
+                key={card.title}
+                className="group overflow-hidden rounded-2xl border border-[#E6EAF0] bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-[#F4512A]/45 hover:shadow-sm"
+              >
+                <div className="overflow-hidden bg-[#EFF4F8]">
+                  <img
+                    src={card.image}
+                    alt={card.alt}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-lg font-bold text-[#172B3A]">{card.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#526071]">
+                    {card.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Sample Collection & Handling (Relevant visual + card-based steps) */}
+      <section className="border-y border-[#E6EAF0] bg-[#EFF4F8]/60 py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-6">
+              <div className="group relative overflow-hidden rounded-2xl border border-[#E6EAF0] bg-white shadow-xs sm:rounded-3xl">
+                <img
+                  src="/images/sample-collection.jpg"
+                  alt="Barcoded blood and urine sample vials beside a temperature-controlled sample transport container"
+                  loading="lazy"
+                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <p className="text-xs font-bold tracking-wider text-[#F4512A] uppercase">
+                Traceability &amp; Integrity
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold text-[#172B3A] sm:text-4xl">
+                Sample Collection &amp; Handling
+              </h2>
+              <p className="mt-3 text-base text-[#526071]">
+                Every blood and urine specimen follows a structured verification workflow from collection to analysis.
+              </p>
+
+              <div className="mt-6 space-y-3.5">
+                {COLLECTION_STEPS.map((step) => {
+                  const Icon = step.icon;
+                  return (
+                    <div
+                      key={step.title}
+                      className="flex items-start gap-4 rounded-2xl border border-[#E6EAF0] bg-white p-4 transition-colors hover:border-[#F4512A]/45"
+                    >
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF3EE] text-[#F4512A]">
+                        <Icon size={20} aria-hidden="true" />
+                      </div>
+                      <div>
+                        <h3 className="text-base font-bold text-[#172B3A]">
+                          {step.title}
+                        </h3>
+                        <p className="mt-0.5 text-sm text-[#526071]">
+                          {step.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4. Smart Reporting Turnaround Cards (Same Day & Up to 72 Hours with images) */}
+      <section className="bg-white py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <p className="text-xs font-bold tracking-wider text-[#F4512A] uppercase">
+                Digital &amp; Printed Reports
+              </p>
+              <h2 className="mt-2 text-3xl font-extrabold text-[#172B3A] sm:text-4xl">
+                Smart Reporting
+              </h2>
+              <p className="mt-3 text-base text-[#526071]">
+                Receive your laboratory reports conveniently via WhatsApp or Email, or collect printed copies directly at our desk.
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {REPORTING_CARDS.map((card) => (
+              <article
+                key={card.title}
+                className="group grid grid-cols-1 overflow-hidden rounded-2xl border border-[#E6EAF0] bg-[#F7F9FC] sm:grid-cols-12 transition-all duration-200 hover:border-[#F4512A]/45 hover:shadow-sm"
+              >
+                <div className="overflow-hidden bg-white sm:col-span-5">
+                  <img
+                    src={card.image}
+                    alt={card.alt}
+                    loading="lazy"
+                    className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-full sm:min-h-[210px]"
+                  />
+                </div>
+
+                <div className="flex flex-col justify-center p-6 sm:col-span-7">
+                  <div className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#FFF3EE] px-3 py-1 text-xs font-bold text-[#F4512A]">
+                    <Clock size={13} aria-hidden="true" />
+                    <span>{card.badge}</span>
+                  </div>
+                  <h3 className="mt-3 text-xl font-extrabold text-[#172B3A]">
+                    {card.title}
+                  </h3>
+                  <p className="mt-0.5 text-sm font-semibold text-[#F4512A]">
+                    {card.subtitle}
+                  </p>
+                  <p className="mt-2.5 text-sm leading-relaxed text-[#526071]">
+                    {card.description}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
