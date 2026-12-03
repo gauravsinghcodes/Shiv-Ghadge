@@ -73,7 +73,7 @@ export const HeroSection: React.FC = () => {
   return (
     <section
       id="home"
-      className="group relative flex min-h-[560px] items-center overflow-hidden bg-[#EFF4F8] py-14 sm:min-h-[600px] sm:py-16 lg:min-h-[640px] lg:py-20"
+      className="group relative flex items-center overflow-hidden bg-[#EFF4F8] pt-6 pb-8 sm:min-h-[600px] sm:py-16 lg:min-h-[640px] lg:py-20"
     >
       {/* Full-bleed Optimized Hero Background Image (WebP + JPEG fallback, preloaded) */}
       <picture className="pointer-events-none absolute inset-0 h-full w-full">
@@ -121,12 +121,12 @@ export const HeroSection: React.FC = () => {
               <span className="text-[#F4512A]">Our Priority.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-base font-medium leading-relaxed text-[#172B3A] md:font-normal md:text-[#172B3A]/85 sm:text-lg">
+            <p className="mt-3 max-w-xl text-base font-medium leading-relaxed text-[#172B3A] sm:mt-5 sm:text-lg md:font-normal md:text-[#172B3A]/85">
               {LAB_INFO.heroSubtext}
             </p>
 
             {/* Primary & Secondary CTAs */}
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8 sm:gap-4">
               <button
                 type="button"
                 onClick={() => scrollTo('tests')}
@@ -147,7 +147,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Verified Compact Trust Counters */}
-            <div className="mt-9 grid max-w-xl grid-cols-3 gap-2 sm:gap-4">
+            <div className="mt-6 grid max-w-xl grid-cols-3 gap-2 sm:mt-9 sm:gap-4">
               <div className="rounded-2xl border border-[#E6EAF0] bg-white/95 p-3 shadow-xs backdrop-blur-xs transition-colors hover:border-[#F4512A]/45 sm:p-4">
                 <div className="flex items-center gap-1.5 text-[#F4512A] sm:gap-2">
                   <Users size={16} className="shrink-0 sm:h-[18px] sm:w-[18px]" aria-hidden="true" />
@@ -186,7 +186,7 @@ export const HeroSection: React.FC = () => {
             </div>
 
             {/* Compact Verified Location & Timings Strip */}
-            <div className="mt-6 inline-flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl bg-white/80 px-3 py-2 text-xs font-semibold text-[#172B3A] backdrop-blur-xs md:flex md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none">
+            <div className="mt-3.5 inline-flex flex-wrap items-center gap-x-6 gap-y-1.5 rounded-xl bg-white/85 px-3 py-2 text-xs font-semibold text-[#172B3A] backdrop-blur-xs sm:mt-6 md:flex md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none">
               <span className="inline-flex items-center gap-1.5">
                 <MapPin size={14} className="text-[#F4512A]" aria-hidden="true" />
                 {LAB_INFO.locationShort}
